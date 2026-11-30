@@ -20,9 +20,12 @@ export default function ConnectorGlow({ play }) {
     return () => observer.disconnect();
   }, []);
 
+  // The path is only real once the block has been measured (before that it's a 0×0 stub)
+  const ready = size.w > 0;
+
   // Once per opening: wait until the connector is on screen, then send the comet from start to end
   useEffect(() => {
-    if (!play) return;
+    if (!play || !ready) return;
     const svg = svgRef.current;
     const path = pathRef.current;
     const mm = gsap.matchMedia();
@@ -31,13 +34,18 @@ export default function ConnectorGlow({ play }) {
         ([entry]) => {
           if (!entry.isIntersecting) return;
           observer.disconnect();
-          // Measured now, when the modal is open and laid out (before that, sizes are 0)
+          // Measured now, from the real path (ready = it has the block's size)
           const length = path.getTotalLength();
           context.add(() => {
             gsap.fromTo(
               path,
-              { strokeDasharray: `${COMET} ${length + COMET}`, strokeDashoffset: COMET, opacity: 1 },
-              { strokeDashoffset: -length, duration: 1.5, ease: "power1.inOut" },
+              { strokeDasharray: `${COMET} ${length * 2}`, strokeDashoffset: COMET, opacity: 1 },
+              {
+                strokeDashoffset: -length,
+                duration: 1.5,
+                ease: "power1.inOut",
+                onComplete: () => gsap.set(path, { opacity: 0 }),
+              },
             );
           });
         },
@@ -47,7 +55,7 @@ export default function ConnectorGlow({ play }) {
       return () => observer.disconnect();
     });
     return () => mm.revert();
-  }, [play]);
+  }, [play, ready]);
 
   const { w, h } = size;
   // Same geometry as the connector divs: 12px gap (ml-3), 160px across, 56px below, 44px drop,
@@ -60,7 +68,18 @@ export default function ConnectorGlow({ play }) {
       aria-hidden="true"
       width={w + 174}
       height={h + 101}
-      className="pointer-events-none absolute top-0 left-0 hidden [filter:drop-shadow(0_0_3px_var(--background-color-accent))_drop-shadow(0_0_10px_var(--background-color-accent))] lg:block">
+      className="pointer-events-none absolute top-0 left-0 hidden overflow-visible lg:block">
+      <defs>
+        <filter id="connector-glow" filterUnits="userSpaceOnUse" x="-20" y="-20" width={w + 214} height={h + 141}>
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="wide" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="tight" />
+          <feMerge>
+            <feMergeNode in="wide" />
+            <feMergeNode in="tight" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
       <path
         ref={pathRef}
         d={d}
@@ -68,6 +87,7 @@ export default function ConnectorGlow({ play }) {
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
+        filter="url(#connector-glow)"
         className="stroke-(--background-color-accent) opacity-0"
       />
     </svg>

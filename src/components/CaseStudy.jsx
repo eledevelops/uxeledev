@@ -65,8 +65,8 @@ export default function CaseStudy({ project, isOpen, onClose }) {
                 playsInline
                 poster={project.caseStudy.background.poster}
                 className="size-full object-cover">
-                <source src={project.caseStudy.background.video} type="video/webm" />
                 <source src={project.caseStudy.background.videoMp4} type="video/mp4" />
+                <source src={project.caseStudy.background.video} type="video/webm" />
               </video>
             ) : (
               <div className="flex h-full w-max animate-drift dark:hue-rotate-180 dark:invert">
