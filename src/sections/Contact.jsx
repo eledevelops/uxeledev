@@ -24,7 +24,7 @@ export default function Contact() {
       </Button>
 
       <hr className="border-border" />
-      <div className="flex flex-row align-middle flex-col gap-5 md:flex-row md:items-center ">
+      <div className="flex flex-row align-middle gap-5 md:flex-row md:items-center ">
         <div className="flex items-center gap-5">
           <a
             href="https://www.linkedin.com/in/eleazar-madera-451163105/"
