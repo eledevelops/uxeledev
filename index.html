@@ -5,18 +5,13 @@
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
       window.addEventListener("load", function () {
-        var gtm = document.createElement("script");
-        gtm.async = true;
-        gtm.src = "https://www.googletagmanager.com/gtm.js?id=GTM-KBQSLR89";
-        document.head.appendChild(gtm);
+        setTimeout(function () {
+          var gtm = document.createElement("script");
+          gtm.async = true;
+          gtm.src = "https://www.googletagmanager.com/gtm.js?id=GTM-KBQSLR89";
+          document.head.appendChild(gtm);
+        }, 3000);
       });
-    </script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
     </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
