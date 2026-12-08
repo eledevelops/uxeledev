@@ -1,7 +1,16 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KBQSLR89"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      window.addEventListener("load", function () {
+        var gtm = document.createElement("script");
+        gtm.async = true;
+        gtm.src = "https://www.googletagmanager.com/gtm.js?id=GTM-KBQSLR89";
+        document.head.appendChild(gtm);
+      });
+    </script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
