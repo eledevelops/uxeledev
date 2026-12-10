@@ -50,13 +50,16 @@
       <p class="max-w-modal text-body text-muted-foreground">
         This page doesn't exist. The water was shallower than it looked.
       </p>
-      <!-- Same look as components/Button.jsx (hover: a lighter gradient fades in, plus a soft shadow) -->
+      <!-- Same look as components/Button.jsx (hover and pressed gradients fade in over the default one) -->
       <a
         href="/"
-        class="group relative isolate overflow-hidden rounded-lg bg-linear-to-r from-coral-300 from-38% to-coral-600 to-94% px-4 py-3 text-body-bold text-white transition-shadow duration-base ease-out hover:shadow-button focus-visible:shadow-button">
+        class="group relative isolate inline-flex items-center justify-center overflow-hidden rounded-lg border border-transparent bg-linear-to-r from-coral-500 to-coral-700 px-6 py-3 text-meta-bold whitespace-nowrap text-background transition-shadow duration-base ease-out hover:shadow-button">
         <span
           aria-hidden="true"
-          class="absolute inset-0 -z-10 bg-linear-to-r from-coral-300 via-coral-200 to-coral-600 opacity-0 transition-opacity duration-base ease-out group-hover:opacity-100 group-focus-visible:opacity-100"></span>
+          class="absolute inset-0 -z-10 bg-linear-to-r from-coral-600 to-coral-800 opacity-0 transition-opacity duration-base group-hover:opacity-100"></span>
+        <span
+          aria-hidden="true"
+          class="absolute inset-0 -z-10 bg-linear-to-r from-coral-700 to-coral-900 opacity-0 transition-opacity duration-fast group-active:opacity-100"></span>
         Back home
       </a>
     </main>

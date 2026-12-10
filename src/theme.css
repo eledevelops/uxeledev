@@ -71,6 +71,10 @@
   --text-meta--line-height: 1.5rem;
   --text-meta--font-weight: 400;
 
+  --text-meta-bold: 1.25rem; /* 20 / 24 */
+  --text-meta-bold--line-height: 1.5rem;
+  --text-meta-bold--font-weight: 700;
+
   --text-body: 1rem; /* 16 / 24 */
   --text-body--line-height: 1.5rem;
   --text-body--font-weight: 400;
@@ -163,6 +167,15 @@
   /* Endless sideways drift (case study image backgrounds): animate-drift */
   --animate-drift: drift 12s linear infinite;
 
+  /* Loading spinner (Button): animate-spin */
+  --animate-spin: spin 1s linear infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   @keyframes drift {
     from {
       transform: translateX(0);
@@ -197,15 +210,27 @@
   --color-neutral-950: #0a0a0a;
 
   --color-red-50: #fef2f2;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
   --color-red-600: #dc2626;
+  --color-red-950: #450a0a;
   --color-green-50: #f0fdf4;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
   --color-green-600: #16a34a;
   --color-green-700: #15803d;
+  --color-green-950: #052e16;
   --color-amber-50: #fffbeb;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
   --color-amber-600: #d97706;
   --color-amber-700: #b45309;
+  --color-amber-950: #451a03;
   --color-blue-50: #eff6ff;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
   --color-blue-600: #2563eb;
+  --color-blue-950: #172554;
 
   /* Hero water fade (Figma water-fade-light / water-fade-dark) */
   --color-water-light: #083e56;
@@ -238,11 +263,15 @@
   --background-color-warning-muted: #fffbeb;
   --background-color-info: #2563eb;
   --background-color-info-muted: #eff6ff;
+  --background-color-button: #111111; /* solid button: black in light */
+  --background-color-button-hover: #e55a28; /* coral/500, same in both modes */
+  --background-color-button-pressed: #cc4a1c; /* coral/600, same in both modes */
 
   --text-color-foreground: #111111;
   --text-color-muted-foreground: #666666;
   --text-color-disabled: #a3a3a3;
   --text-color-background: #fafafa; /* text on bg-foreground panels */
+  --text-color-on-button: #fafafa; /* text on bg-button */
   --text-color-accent: #cc4a1c;
   --text-color-success: #15803d;
   --text-color-error: #dc2626;
@@ -275,7 +304,7 @@
 
 /* ── Semantic tokens: Dark ────────────────────────────────
    Same names, new values. Classes don't change; the variables do.
-   Status colors have no dark values in Figma yet, so they stay as-is. */
+   Status colors: text/border → 400s, bg → 500s, muted → 950s. */
 .dark {
   --background-color-background: #0a0a0a;
   --background-color-muted: #111111;
@@ -288,18 +317,39 @@
   --background-color-tint: #f5f5f514;
   --background-color-wash: #0a0a0a26;
   --background-color-overlay: #0a0a0a33;
+  --background-color-button: #f5f5f5; /* inverted: white in dark */
 
   --text-color-foreground: #f5f5f5;
   --text-color-muted-foreground: #999999;
   --text-color-disabled: #666666;
   --text-color-background: #f5f5f5;
   --text-color-accent: #ffb08a;
+  --text-color-on-button: #111111;
 
   --border-color-border: #1a1a1a;
   --border-color-divider: #404040;
   --border-color-ring: #404040;
   --border-color-strong: #f5f5f5;
   --border-color-accent: #ff7a4a;
+
+  --background-color-success: var(--color-green-500);
+  --background-color-success-muted: var(--color-green-950);
+  --background-color-error: var(--color-red-500);
+  --background-color-error-muted: var(--color-red-950);
+  --background-color-warning: var(--color-amber-500);
+  --background-color-warning-muted: var(--color-amber-950);
+  --background-color-info: var(--color-blue-500);
+  --background-color-info-muted: var(--color-blue-950);
+
+  --text-color-success: var(--color-green-400);
+  --text-color-error: var(--color-red-400);
+  --text-color-warning: var(--color-amber-400);
+  --text-color-info: var(--color-blue-400);
+
+  --border-color-success: var(--color-green-400);
+  --border-color-error: var(--color-red-400);
+  --border-color-warning: var(--color-amber-400);
+  --border-color-info: var(--color-blue-400);
 }
 
 @layer base {

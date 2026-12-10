@@ -2,7 +2,7 @@ import { useState } from "react";
 import FlowText from "../components/FlowText";
 import Icon from "../components/Icon";
 import linkedin from "../assets/icons/linkedin.svg";
-import mail from "../assets/icons/mail.svg";
+
 import ContactModal from "../components/ContactModal";
 import Button from "../components/Button";
 
